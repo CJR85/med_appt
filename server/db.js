@@ -1,3 +1,4 @@
+/* eslint-env node */
 const mongoose = require("mongoose");
 const mongoURI = "mongodb://localhost:27017";
 
@@ -15,7 +16,7 @@ const connectToMongo = async (retryCount) => {
     const nextRetryCount = count + 1;
 
     if (nextRetryCount >= MAX_RETRIES) {
-      throw new Error("Unable to connect to Mongo!");
+      throw new Error("Unable to connect to Mongo!", { cause: error });
     }
 
     console.info(`Retrying, retry count: ${nextRetryCount}`);
