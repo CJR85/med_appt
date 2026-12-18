@@ -1,3 +1,18 @@
+.form-control[aria-invalid='true'] {
+  border-color: #b42318;
+}
+
+.form-error {
+  color: #b42318;
+  font-size: 0.875rem;
+  margin: 6px 0 0;
+}
+
+.form-status {
+  color: #18794e;
+  margin: 12px 0;
+}
+
 /* Styles for the main container */
 .container {
   max-width: 900px; /* Maximum width of the container */

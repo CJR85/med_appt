@@ -98,6 +98,11 @@ nav {
   transition: 0.3s;
 }
 
+.nav__placeholder {
+  padding: 0 1rem;
+  color: #0d213f;
+}
+
 /* Hover effect for individual links in the navigation */
 .link a:hover {
   color: #3685fb;
@@ -152,10 +157,13 @@ nav {
 
 /* Button styles */
 .btn1 {
+  display: inline-block;
+  padding: 0.35rem 1rem;
   border: 2px solid #3685fb;
   background-color: white;
   color: black;
   border-radius: 50px;
+  text-decoration: none;
 }
 
 .btn1:hover {
