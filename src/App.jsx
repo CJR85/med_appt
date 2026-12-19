@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import BookingConsultation from './Components/BookingConsultation'
 import Landing_Page from './Components/Landing_Page/Landing_Page'
 import Login from './Components/Login/Login'
 import Navbar from './Components/Navbar/Navbar.jsx'
@@ -14,6 +15,10 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Sign_Up />} />
         <Route path="/instant-consultation" element={<InstantConsultation />} />
+        <Route
+          path="/booking-consultation"
+          element={<BookingConsultation />}
+        />
       </Routes>
     </BrowserRouter>
   )
