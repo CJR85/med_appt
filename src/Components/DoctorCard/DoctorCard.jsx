@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Popup from 'reactjs-popup'
 import 'reactjs-popup/dist/index.css'
+import { v4 as uuidv4 } from 'uuid'
 import AppointmentForm from '../AppointmentForm/AppointmentForm'
 import './DoctorCard.css'
 
@@ -12,14 +13,40 @@ function DoctorCard({
   profilePic,
   careerProfile,
   onBookAppointment,
+  onCancelAppointment,
 }) {
   const [isBookingOpen, setIsBookingOpen] = useState(false)
-  const [appointment, setAppointment] = useState(null)
+  const [appointments, setAppointments] = useState([])
+  const [bookingMessage, setBookingMessage] = useState('')
 
   function handleAppointmentSubmit(bookingDetails) {
-    setAppointment(bookingDetails)
-    onBookAppointment?.(bookingDetails)
+    const appointment = { id: uuidv4(), ...bookingDetails }
+
+    setAppointments((currentAppointments) => [
+      ...currentAppointments,
+      appointment,
+    ])
+    setBookingMessage(
+      `Appointment booked for ${appointment.appointmentDate} at ${appointment.appointmentTime}.`,
+    )
+    onBookAppointment?.(appointment)
     setIsBookingOpen(false)
+  }
+
+  function handleCancelAppointment(appointmentId) {
+    const appointment = appointments.find(
+      (item) => item.id === appointmentId,
+    )
+
+    if (!appointment) {
+      return
+    }
+
+    setAppointments((currentAppointments) =>
+      currentAppointments.filter((item) => item.id !== appointmentId),
+    )
+    setBookingMessage('Appointment cancelled.')
+    onCancelAppointment?.(appointment)
   }
 
   return (
@@ -59,11 +86,38 @@ function DoctorCard({
               <div>Book Appointment</div>
               <div>No Booking Fee</div>
             </button>
-            {appointment && (
+            {bookingMessage && (
               <p className="doctor-card-booking-confirmation" role="status">
-                Appointment requested for {appointment.appointmentDate} at{' '}
-                {appointment.appointmentTime}.
+                {bookingMessage}
               </p>
+            )}
+            {appointments.length > 0 && (
+              <ul className="doctor-card-appointments">
+                {appointments.map((appointment) => (
+                  <li
+                    className="doctor-card-appointment"
+                    key={appointment.id}
+                  >
+                    <div className="doctor-card-appointment-details">
+                      <strong>{appointment.patientName}</strong>
+                      <span>
+                        {appointment.appointmentDate} at{' '}
+                        {appointment.appointmentTime}
+                      </span>
+                    </div>
+                    <button
+                      aria-label={`Cancel appointment for ${appointment.patientName}`}
+                      className="doctor-card-cancel-appointment-btn"
+                      onClick={() =>
+                        handleCancelAppointment(appointment.id)
+                      }
+                      type="button"
+                    >
+                      Cancel
+                    </button>
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
         </div>
