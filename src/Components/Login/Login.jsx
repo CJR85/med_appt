@@ -1,6 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { requestAuth, saveAuthSession } from '../../auth'
+import {
+  hasAuthSession,
+  requestAuth,
+  saveAuthSession,
+} from '../../auth'
 import './Login.css'
 
 function Login() {
@@ -9,6 +13,12 @@ function Login() {
   const [status, setStatus] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const navigate = useNavigate()
+
+  useEffect(() => {
+    if (hasAuthSession()) {
+      navigate('/', { replace: true })
+    }
+  }, [navigate])
 
   function handleChange(event) {
     const { name, value } = event.target
