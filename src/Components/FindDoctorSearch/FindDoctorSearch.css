@@ -1,0 +1,142 @@
+.find-doctor-search {
+  position: relative;
+  width: min(100%, 430px);
+  margin: 0 auto;
+  text-align: left;
+}
+
+.find-doctor-search__visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.find-doctor-search__control {
+  display: flex;
+  height: 40px;
+}
+
+.find-doctor-search__input {
+  min-width: 0;
+  flex: 1;
+  height: 40px;
+  padding: 6px 10px;
+  border: 1px solid #3b3a3a;
+  border-right: 0;
+  border-radius: 5px 0 0 5px;
+  color: #414146;
+  font: inherit;
+  font-size: 14px;
+}
+
+.find-doctor-search__input:focus {
+  outline: 2px solid #3685fb;
+  outline-offset: -2px;
+}
+
+.find-doctor-search__input::placeholder {
+  color: #787887;
+  opacity: 1;
+}
+
+.find-doctor-search__submit {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  place-items: center;
+  border: 1px solid #3b3a3a;
+  background: #efebeb;
+  color: #222;
+  cursor: pointer;
+}
+
+.find-doctor-search__submit:hover {
+  background: #e2dddd;
+}
+
+.find-doctor-search__search-icon {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.find-doctor-search__suggestions {
+  position: absolute;
+  z-index: 5;
+  top: 54px;
+  right: 0;
+  left: 0;
+  max-height: 420px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid #555;
+  background: #fff;
+  list-style: none;
+}
+
+.find-doctor-search__suggestions li {
+  margin: 0;
+  padding: 0;
+}
+
+.find-doctor-search__suggestion {
+  display: flex;
+  width: 100%;
+  min-height: 60px;
+  align-items: center;
+  column-gap: 14px;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid #e0e0e0;
+  background: #fff;
+  color: #414146;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.find-doctor-search__suggestion:hover,
+.find-doctor-search__suggestion:focus-visible {
+  background: #f0f0f5;
+  outline: none;
+}
+
+.find-doctor-search__suggestion-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f0f0f5;
+  color: #555;
+}
+
+.find-doctor-search__suggestion-icon svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.find-doctor-search__specialty {
+  flex: 1;
+  font-size: 14px;
+}
+
+.find-doctor-search__category {
+  color: #787887;
+  font-size: 11px;
+  text-align: right;
+  text-transform: uppercase;
+}
