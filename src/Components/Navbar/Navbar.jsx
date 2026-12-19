@@ -1,12 +1,42 @@
-import { Link } from 'react-router-dom'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import {
+  AUTH_STATE_CHANGED,
+  clearAuthSession,
+  hasAuthSession,
+} from '../../auth'
 import './Navbar.css'
+
+function getUsernameFromEmail() {
+  const email = sessionStorage.getItem('email') || ''
+  return email.split('@')[0]
+}
 
 function Navbar() {
   const [isMenuActive, setIsMenuActive] = useState(true)
+  const [isAuthenticated, setIsAuthenticated] = useState(hasAuthSession)
+  const [username, setUsername] = useState(getUsernameFromEmail)
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    function syncAuthState() {
+      setIsAuthenticated(hasAuthSession())
+      setUsername(getUsernameFromEmail())
+    }
+
+    window.addEventListener(AUTH_STATE_CHANGED, syncAuthState)
+    return () => window.removeEventListener(AUTH_STATE_CHANGED, syncAuthState)
+  }, [])
 
   function handleClick() {
     setIsMenuActive((isActive) => !isActive)
+  }
+
+  function handleLogout() {
+    clearAuthSession()
+    setIsAuthenticated(false)
+    setUsername('')
+    navigate('/')
   }
 
   return (
@@ -48,16 +78,33 @@ function Navbar() {
               Appointments
             </span>
           </li>
-          <li className="link">
-            <Link to="/signup" className="btn1">
-              Sign Up
-            </Link>
-          </li>
-          <li className="link">
-            <Link to="/login" className="btn1">
-              Login
-            </Link>
-          </li>
+          {isAuthenticated ? (
+            <li className="link nav__user">
+              {username && (
+                <span className="nav__username">Welcome, {username}</span>
+              )}
+              <button
+                type="button"
+                className="btn1 nav__logout"
+                onClick={handleLogout}
+              >
+                Logout
+              </button>
+            </li>
+          ) : (
+            <>
+              <li className="link">
+                <Link to="/signup" className="btn1">
+                  Sign Up
+                </Link>
+              </li>
+              <li className="link">
+                <Link to="/login" className="btn1">
+                  Login
+                </Link>
+              </li>
+            </>
+          )}
         </ul>
       </nav>
     </div>

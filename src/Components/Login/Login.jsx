@@ -1,11 +1,14 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { requestAuth, saveAuthSession } from '../../auth'
 import './Login.css'
 
 function Login() {
   const [form, setForm] = useState({ email: '', password: '' })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const navigate = useNavigate()
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -14,8 +17,9 @@ function Login() {
     setStatus('')
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
+    setStatus('')
 
     const nextErrors = {}
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
@@ -26,11 +30,25 @@ function Login() {
     }
 
     setErrors(nextErrors)
-    setStatus(
-      Object.keys(nextErrors).length === 0
-        ? 'Login details are valid.'
-        : '',
-    )
+    if (Object.keys(nextErrors).length > 0) {
+      return
+    }
+
+    setIsSubmitting(true)
+    try {
+      const email = form.email.trim()
+      const token = await requestAuth('login', {
+        email,
+        password: form.password,
+      })
+
+      saveAuthSession(token, { email })
+      navigate('/')
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'Unable to log in.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   function handleReset() {
@@ -103,8 +121,9 @@ function Login() {
               <button
                 type="submit"
                 className="btn btn-primary mb-2 mr-1 waves-effect waves-light"
+                disabled={isSubmitting}
               >
-                Login
+                {isSubmitting ? 'Logging in...' : 'Login'}
               </button>
               <button
                 type="reset"
@@ -114,7 +133,7 @@ function Login() {
               </button>
             </div>
             {status && (
-              <p className="form-status" role="status">
+              <p className="form-error" role="alert">
                 {status}
               </p>
             )}

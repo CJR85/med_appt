@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { requestAuth, saveAuthSession } from '../../auth'
 import './Sign_Up.css'
 
 const initialForm = {
@@ -14,6 +15,8 @@ function Sign_Up() {
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const navigate = useNavigate()
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -22,8 +25,9 @@ function Sign_Up() {
     setStatus('')
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
+    setStatus('')
 
     const nextErrors = {}
     if (form.name.trim().length < 4) {
@@ -43,11 +47,32 @@ function Sign_Up() {
     }
 
     setErrors(nextErrors)
-    setStatus(
-      Object.keys(nextErrors).length === 0
-        ? 'All signup details are valid.'
-        : '',
-    )
+    if (Object.keys(nextErrors).length > 0) {
+      return
+    }
+
+    setIsSubmitting(true)
+    try {
+      const token = await requestAuth('register', {
+        name: form.name.trim(),
+        email: form.email.trim(),
+        password: form.password,
+        phone: form.phone.trim(),
+      })
+
+      saveAuthSession(token, {
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+      })
+      navigate('/')
+    } catch (error) {
+      setStatus(
+        error instanceof Error ? error.message : 'Unable to register.',
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   function handleReset() {
@@ -202,8 +227,9 @@ function Sign_Up() {
               <button
                 type="submit"
                 className="btn btn-primary mb-2 mr-1 waves-effect waves-light"
+                disabled={isSubmitting}
               >
-                Submit
+                {isSubmitting ? 'Submitting...' : 'Submit'}
               </button>
               <button
                 type="reset"
@@ -213,7 +239,7 @@ function Sign_Up() {
               </button>
             </div>
             {status && (
-              <p className="form-status" role="status">
+              <p className="form-error" role="alert">
                 {status}
               </p>
             )}

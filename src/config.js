@@ -1,5 +1,5 @@
-export const API_URL = window.location.hostname === "localhost" ? "<add your theia server side url>" : "add your theia server side url";
-console.log(
-    "API_URL :",
-    API_URL
-);
+const configuredApiUrl = import.meta.env.VITE_API_URL
+
+export const API_URL = (
+  configuredApiUrl || `http://${window.location.hostname}:8181`
+).replace(/\/+$/, '')
