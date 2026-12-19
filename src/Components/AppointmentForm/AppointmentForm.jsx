@@ -55,9 +55,9 @@ function AppointmentForm({ doctorName, doctorSpeciality, onSubmit }) {
           autoComplete="tel"
           id="appointment-phone-number"
           name="phoneNumber"
-          pattern="[0-9+() -]{7,20}"
+          pattern="[+]?[0-9]{7,15}"
           required
-          title="Enter a valid phone number."
+          title="Enter 7 to 15 digits, optionally starting with a plus sign."
           type="tel"
         />
       </div>
