@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react'
 import DoctorCard from './DoctorCard/DoctorCard'
 import FindDoctorSearch from './FindDoctorSearch/FindDoctorSearch'
-import Notification from './Notification/Notification'
 import './InstantConsultationBooking/InstantConsultation.css'
 
 const doctorsUrl = 'https://api.npoint.io/9a5543d36f1460da2f63'
 
-function BookingConsultation() {
+function BookingConsultation({
+  onAppointmentBooked,
+  onAppointmentCancelled,
+}) {
   const [doctors, setDoctors] = useState([])
   const [searchQuery, setSearchQuery] = useState('')
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState('')
-  const [notificationAppointment, setNotificationAppointment] = useState(null)
-  const [cancelledAppointmentId, setCancelledAppointmentId] = useState(null)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -75,24 +75,8 @@ function BookingConsultation() {
     setSearchQuery(searchText.trim())
   }
 
-  function handleAppointmentBooked(appointment) {
-    setNotificationAppointment(appointment)
-    setCancelledAppointmentId(null)
-  }
-
-  function handleAppointmentCancelled(appointment) {
-    setCancelledAppointmentId(appointment.id)
-  }
-
   return (
     <main className="searchpage-container">
-      <Notification
-        appointment={notificationAppointment}
-        isCancelled={
-          notificationAppointment?.id === cancelledAppointmentId
-        }
-        key={notificationAppointment?.id ?? 'empty'}
-      />
       <FindDoctorSearch onSearch={handleSearch} />
       <section
         aria-live="polite"
@@ -112,8 +96,8 @@ function BookingConsultation() {
                 <DoctorCard
                   {...doctor}
                   key={doctor.id ?? `${doctor.name ?? 'doctor'}-${index}`}
-                  onBookAppointment={handleAppointmentBooked}
-                  onCancelAppointment={handleAppointmentCancelled}
+                  onBookAppointment={onAppointmentBooked}
+                  onCancelAppointment={onAppointmentCancelled}
                 />
               ))
             ) : (

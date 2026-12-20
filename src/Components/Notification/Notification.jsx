@@ -1,37 +1,47 @@
 import { useEffect, useState } from 'react'
 import './Notification.css'
 
-function Notification({ appointment, isCancelled }) {
-  const [isVisible, setIsVisible] = useState(Boolean(appointment))
+function Notification({ appointment, isCancelled, children }) {
+  const [hiddenAppointmentId, setHiddenAppointmentId] = useState(null)
 
   useEffect(() => {
-    if (isCancelled) {
+    if (isCancelled && appointment) {
       // Sync local visibility with the appointment-cancellation signal.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setIsVisible(false)
+      setHiddenAppointmentId(appointment.id)
     }
-  }, [isCancelled])
+  }, [appointment, isCancelled])
 
-  if (!appointment || !isVisible) {
-    return null
-  }
+  const isVisible =
+    Boolean(appointment) && hiddenAppointmentId !== appointment.id
 
   return (
-    <div aria-live="polite" className="appointment-notification" role="status">
-      <h2 className="appointment-notification__title">Appointment booked</h2>
-      <p>
-        <strong>Patient:</strong> {appointment.patientName}
-      </p>
-      <p>
-        <strong>Date:</strong>{' '}
-        <time dateTime={appointment.appointmentDate}>
-          {appointment.appointmentDate}
-        </time>
-      </p>
-      <p>
-        <strong>Time:</strong> {appointment.appointmentTime}
-      </p>
-    </div>
+    <>
+      {children}
+      {isVisible && (
+        <div
+          aria-live="polite"
+          className="appointment-notification"
+          role="status"
+        >
+          <h2 className="appointment-notification__title">
+            Appointment booked
+          </h2>
+          <p>
+            <strong>Patient:</strong> {appointment.patientName}
+          </p>
+          <p>
+            <strong>Date:</strong>{' '}
+            <time dateTime={appointment.appointmentDate}>
+              {appointment.appointmentDate}
+            </time>
+          </p>
+          <p>
+            <strong>Time:</strong> {appointment.appointmentTime}
+          </p>
+        </div>
+      )}
+    </>
   )
 }
 

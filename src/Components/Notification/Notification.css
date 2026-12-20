@@ -3,6 +3,7 @@
   top: 104px;
   right: 24px;
   z-index: 1000;
+  pointer-events: none;
   width: min(360px, calc(100vw - 32px));
   box-sizing: border-box;
   padding: 16px 20px;
