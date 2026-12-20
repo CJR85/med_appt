@@ -1,0 +1,33 @@
+.appointment-notification {
+  position: fixed;
+  top: 104px;
+  right: 24px;
+  z-index: 1000;
+  width: min(360px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 16px 20px;
+  border: 1px solid #b7dfc2;
+  border-left: 4px solid #24833e;
+  border-radius: 8px;
+  background: #f0fff4;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 14%);
+  color: #194d2b;
+}
+
+.appointment-notification__title {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.appointment-notification p {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .appointment-notification {
+    top: 88px;
+    right: 16px;
+    width: calc(100vw - 32px);
+  }
+}
