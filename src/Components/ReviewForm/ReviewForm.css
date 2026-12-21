@@ -1,56 +1,68 @@
 .review-consultation {
   box-sizing: border-box;
-  width: min(100% - 32px, 560px);
-  margin: 24px auto;
-  padding: 24px;
-  border: 1px solid #d9e0e8;
-  border-radius: 10px;
+  width: calc(100% - 32px);
+  max-width: 720px;
+  margin: max(110px, 10vh) auto 40px;
+  padding: clamp(22px, 4vw, 36px);
+  border: 1px solid #d7e1ee;
+  border-radius: 14px;
   background: #fff;
-  box-shadow: 0 3px 12px rgb(13 33 63 / 8%);
+  box-shadow: 0 12px 32px rgb(13 33 63 / 12%);
   color: #242a33;
+  text-align: left;
 }
 
 .review-consultation__title {
-  margin: 0 0 16px;
+  margin: 0 0 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e3eaf3;
   color: #0d213f;
-  font-size: 22px;
+  font-size: 26px;
 }
 
 .review-consultation__subtitle {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   color: #0d213f;
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .review-consultation__details {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  margin: 0 0 20px;
+  margin: 0 0 24px;
 }
 
 .review-consultation__details > div {
   display: grid;
-  grid-template-columns: minmax(88px, 0.4fr) 1fr;
-  gap: 12px;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #e1e9f4;
+  border-radius: 8px;
+  background: #f6f9fe;
 }
 
 .review-consultation__details dt {
-  color: #5c6673;
+  color: #58677a;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .review-consultation__details dd {
   min-width: 0;
   margin: 0;
+  color: #1d2c40;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .review-consultation__trigger,
 .review-consultation__submit {
-  min-height: 42px;
-  padding: 9px 16px;
+  min-height: 46px;
+  padding: 10px 20px;
   border: 0;
-  border-radius: 5px;
+  border-radius: 7px;
   background: #3685fb;
   color: #fff;
   cursor: pointer;
@@ -77,9 +89,9 @@
 
 .review-consultation__form {
   display: grid;
-  gap: 16px;
-  margin-top: 20px;
-  padding-top: 20px;
+  gap: 18px;
+  margin-top: 24px;
+  padding-top: 24px;
   border-top: 1px solid #e3e7ed;
 }
 
@@ -97,15 +109,17 @@
 .review-consultation__field textarea {
   box-sizing: border-box;
   width: 100%;
-  padding: 10px;
-  border: 1px solid #c7cdd5;
-  border-radius: 4px;
+  min-height: 46px;
+  padding: 11px 12px;
+  border: 1px solid #c7d1de;
+  border-radius: 6px;
   background: #fff;
   color: #242a33;
   font: inherit;
 }
 
 .review-consultation__field select:focus,
+.review-consultation__field input:focus,
 .review-consultation__field textarea:focus {
   border-color: #3685fb;
   outline: 2px solid #3685fb;
@@ -113,6 +127,7 @@
 }
 
 .review-consultation__field textarea {
+  min-height: 120px;
   resize: vertical;
 }
 
@@ -140,6 +155,20 @@
 
 @media (max-width: 480px) {
   .review-consultation {
+    margin-top: 100px;
     padding: 20px;
+  }
+
+  .review-consultation__details {
+    grid-template-columns: 1fr;
+  }
+
+  .review-consultation__title {
+    font-size: 23px;
+  }
+
+  .review-consultation__trigger,
+  .review-consultation__submit {
+    width: 100%;
   }
 }
