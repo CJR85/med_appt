@@ -1,29 +1,60 @@
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import './ReviewForm.css'
 
 function ReviewForm({ consultation = {}, onSubmit }) {
   const [isFormOpen, setIsFormOpen] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [submissionError, setSubmissionError] = useState('')
+  const [showWarning, setShowWarning] = useState(false)
+  const [formData, setFormData] = useState({
+    name: '',
+    review: '',
+    rating: '',
+  })
+  const [submittedReview, setSubmittedReview] = useState(null)
   const formId = useId()
   const details = consultation ?? {}
+  const hasSubmittedRef = useRef(false)
+
+  function handleChange(event) {
+    const { name, value } = event.target
+
+    setFormData((currentFormData) => ({
+      ...currentFormData,
+      [name]: value,
+    }))
+  }
 
   function handleSubmit(event) {
     event.preventDefault()
-    const formData = new FormData(event.currentTarget)
 
-    if (typeof onSubmit !== 'function') {
-      setSubmissionError('Feedback submission is not configured yet.')
+    if (hasSubmittedRef.current) {
       return
     }
 
-    onSubmit({
-      rating: Number(formData.get('rating')),
-      comments: formData.get('comments'),
+    const rating = Number(formData.rating)
+
+    if (
+      !formData.name.trim() ||
+      !formData.review.trim() ||
+      !Number.isInteger(rating) ||
+      rating < 1 ||
+      rating > 5
+    ) {
+      setShowWarning(true)
+      return
+    }
+
+    const review = {
+      name: formData.name.trim(),
+      review: formData.review.trim(),
+      rating,
       consultation: details,
-    })
-    setSubmissionError('')
-    setIsSubmitted(true)
+    }
+
+    onSubmit?.(review)
+    hasSubmittedRef.current = true
+    setSubmittedReview(review)
+    setFormData({ name: '', review: '', rating: '' })
+    setShowWarning(false)
     setIsFormOpen(false)
   }
 
@@ -33,27 +64,28 @@ function ReviewForm({ consultation = {}, onSubmit }) {
       className="review-consultation"
     >
       <h2 className="review-consultation__title" id={`${formId}-title`}>
-        Consultation details
+        Provide feedback
       </h2>
+      <h3 className="review-consultation__subtitle">Consultation details</h3>
       <dl className="review-consultation__details">
         <div>
           <dt>Doctor</dt>
-          <dd>{consultation.doctorName ?? consultation.name ?? 'Not provided'}</dd>
+          <dd>{details.doctorName ?? details.name ?? 'Not provided'}</dd>
         </div>
         <div>
           <dt>Specialty</dt>
           <dd>
-            {consultation.doctorSpeciality ??
-              consultation.speciality ??
+            {details.doctorSpeciality ??
+              details.speciality ??
               'Not provided'}
           </dd>
         </div>
         <div>
           <dt>Date</dt>
           <dd>
-            {consultation.appointmentDate ? (
-              <time dateTime={consultation.appointmentDate}>
-                {consultation.appointmentDate}
+            {details.appointmentDate ? (
+              <time dateTime={details.appointmentDate}>
+                {details.appointmentDate}
               </time>
             ) : (
               'Not provided'
@@ -62,7 +94,7 @@ function ReviewForm({ consultation = {}, onSubmit }) {
         </div>
         <div>
           <dt>Time</dt>
-          <dd>{consultation.appointmentTime ?? 'Not provided'}</dd>
+          <dd>{details.appointmentTime ?? 'Not provided'}</dd>
         </div>
       </dl>
 
@@ -70,14 +102,14 @@ function ReviewForm({ consultation = {}, onSubmit }) {
         aria-controls={`${formId}-form`}
         aria-expanded={isFormOpen}
         className="review-consultation__trigger"
+        disabled={Boolean(submittedReview)}
         onClick={() => {
-          setIsSubmitted(false)
-          setSubmissionError('')
+          setShowWarning(false)
           setIsFormOpen((isOpen) => !isOpen)
         }}
         type="button"
       >
-        {isFormOpen ? 'Close feedback form' : 'Leave feedback'}
+        {isFormOpen ? 'Close feedback form' : 'Click Here'}
       </button>
 
       {isFormOpen && (
@@ -86,45 +118,82 @@ function ReviewForm({ consultation = {}, onSubmit }) {
           id={`${formId}-form`}
           onSubmit={handleSubmit}
         >
+          <h3 className="review-consultation__subtitle">
+            Give your feedback
+          </h3>
+          {showWarning && (
+            <p className="review-consultation__warning" role="alert">
+              Please complete your name, rating, and review.
+            </p>
+          )}
+          <div className="review-consultation__field">
+            <label htmlFor={`${formId}-name`}>Name</label>
+            <input
+              autoComplete="name"
+              id={`${formId}-name`}
+              maxLength={100}
+              name="name"
+              onChange={handleChange}
+              required
+              type="text"
+              value={formData.name}
+            />
+          </div>
           <div className="review-consultation__field">
             <label htmlFor={`${formId}-rating`}>Rating</label>
-            <select id={`${formId}-rating`} name="rating" required>
+            <select
+              id={`${formId}-rating`}
+              name="rating"
+              onChange={handleChange}
+              required
+              value={formData.rating}
+            >
               <option value="">Select a rating</option>
-              <option value="5">5 - Excellent</option>
-              <option value="4">4 - Very good</option>
-              <option value="3">3 - Good</option>
-              <option value="2">2 - Fair</option>
               <option value="1">1 - Poor</option>
+              <option value="2">2 - Fair</option>
+              <option value="3">3 - Good</option>
+              <option value="4">4 - Very good</option>
+              <option value="5">5 - Excellent</option>
             </select>
           </div>
 
           <div className="review-consultation__field">
-            <label htmlFor={`${formId}-comments`}>Comments</label>
+            <label htmlFor={`${formId}-review`}>Review</label>
             <textarea
-              id={`${formId}-comments`}
+              id={`${formId}-review`}
               maxLength={1000}
-              name="comments"
+              name="review"
+              onChange={handleChange}
               placeholder="Share details about your consultation"
               required
               rows={4}
+              value={formData.review}
             />
           </div>
 
-          <button className="review-consultation__submit" type="submit">
-            Submit feedback
+          <button
+            className="review-consultation__submit"
+            disabled={Boolean(submittedReview)}
+            type="submit"
+          >
+            Submit
           </button>
         </form>
       )}
 
-      {submissionError && (
-        <p className="review-consultation__error" role="alert">
-          {submissionError}
-        </p>
-      )}
-      {isSubmitted && (
-        <p className="review-consultation__confirmation" role="status">
-          Thank you for your feedback.
-        </p>
+      {submittedReview && (
+        <div
+          aria-live="polite"
+          className="review-consultation__confirmation"
+          role="status"
+        >
+          <h3>Submitted review</h3>
+          <p>
+            <strong>{submittedReview.name}</strong> rated the consultation{' '}
+            {submittedReview.rating} out of 5.
+          </p>
+          <p>{submittedReview.review}</p>
+        </div>
       )}
     </section>
   )

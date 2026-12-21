@@ -16,6 +16,12 @@
   font-size: 22px;
 }
 
+.review-consultation__subtitle {
+  margin: 0 0 12px;
+  color: #0d213f;
+  font-size: 16px;
+}
+
 .review-consultation__details {
   display: grid;
   gap: 12px;
@@ -57,6 +63,12 @@
   background: #2469cc;
 }
 
+.review-consultation__trigger:disabled,
+.review-consultation__submit:disabled {
+  background: #8793a3;
+  cursor: not-allowed;
+}
+
 .review-consultation__trigger:focus-visible,
 .review-consultation__submit:focus-visible {
   outline: 3px solid #163f78;
@@ -81,6 +93,7 @@
 }
 
 .review-consultation__field select,
+.review-consultation__field input,
 .review-consultation__field textarea {
   box-sizing: border-box;
   width: 100%;
@@ -108,13 +121,19 @@
 }
 
 .review-consultation__confirmation {
-  margin: 16px 0 0;
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #e3e7ed;
   color: #216b38;
-  font-weight: 600;
 }
 
-.review-consultation__error {
-  margin: 16px 0 0;
+.review-consultation__confirmation h3,
+.review-consultation__confirmation p {
+  margin: 8px 0 0;
+}
+
+.review-consultation__warning {
+  margin: 0;
   color: #a4262c;
   font-weight: 600;
 }

@@ -7,6 +7,7 @@ import Navbar from './Components/Navbar/Navbar.jsx'
 import Sign_Up from './Components/Sign_Up/Sign_Up'
 import InstantConsultation from './Components/InstantConsultationBooking/InstantConsultation'
 import Notification from './Components/Notification/Notification'
+import ReviewForm from './Components/ReviewForm/ReviewForm'
 
 function App() {
   const [notificationAppointment, setNotificationAppointment] = useState(null)
@@ -48,6 +49,7 @@ function App() {
                 />
               }
             />
+            <Route path="/review" element={<ReviewForm />} />
           </Routes>
         </Notification>
       </BrowserRouter>
