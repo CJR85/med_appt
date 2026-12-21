@@ -118,6 +118,15 @@ function Navbar() {
                     </Link>
                   </li>
                   <li role="none">
+                    <Link
+                      to="/reports"
+                      role="menuitem"
+                      onClick={() => setIsAccountMenuOpen(false)}
+                    >
+                      Your Reports
+                    </Link>
+                  </li>
+                  <li role="none">
                     <button
                       type="button"
                       role="menuitem"
