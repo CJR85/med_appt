@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import DoctorCard from './DoctorCard/DoctorCard'
 import FindDoctorSearch from './FindDoctorSearch/FindDoctorSearch'
 import './InstantConsultationBooking/InstantConsultation.css'
@@ -6,6 +7,7 @@ import './InstantConsultationBooking/InstantConsultation.css'
 const doctorsUrl = 'https://api.npoint.io/9a5543d36f1460da2f63'
 
 function BookingConsultation({
+  activeAppointment,
   onAppointmentBooked,
   onAppointmentCancelled,
 }) {
@@ -78,6 +80,14 @@ function BookingConsultation({
   return (
     <main className="searchpage-container">
       <FindDoctorSearch onSearch={handleSearch} />
+      {activeAppointment && (
+        <p className="booking-consultation-feedback">
+          Appointment booked.{' '}
+          <Link className="btn1" to="/review">
+            Provide feedback
+          </Link>
+        </p>
+      )}
       <section
         aria-live="polite"
         className="search-results-container booking-consultation-results"
@@ -96,7 +106,13 @@ function BookingConsultation({
                 <DoctorCard
                   {...doctor}
                   key={doctor.id ?? `${doctor.name ?? 'doctor'}-${index}`}
-                  onBookAppointment={onAppointmentBooked}
+                  onBookAppointment={(appointment) =>
+                    onAppointmentBooked?.({
+                      ...appointment,
+                      doctorName: doctor.name,
+                      doctorSpeciality: doctor.speciality,
+                    })
+                  }
                   onCancelAppointment={onAppointmentCancelled}
                 />
               ))

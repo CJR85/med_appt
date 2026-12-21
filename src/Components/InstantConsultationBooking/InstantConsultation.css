@@ -10,6 +10,15 @@
 .searchpage-container img {
     max-width: 100%;
 }
+
+.booking-consultation-feedback {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
 .search-results-container .doctorcard{
     display:flex;
     flex-direction:column;

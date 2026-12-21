@@ -22,6 +22,11 @@ function App() {
     setCancelledAppointmentId(appointment.id)
   }
 
+  const activeConsultation =
+    notificationAppointment?.id !== cancelledAppointmentId
+      ? notificationAppointment
+      : null
+
   return (
     <div className="App">
       <BrowserRouter>
@@ -44,12 +49,16 @@ function App() {
               path="/booking-consultation"
               element={
                 <BookingConsultation
+                  activeAppointment={activeConsultation}
                   onAppointmentBooked={handleAppointmentBooked}
                   onAppointmentCancelled={handleAppointmentCancelled}
                 />
               }
             />
-            <Route path="/review" element={<ReviewForm />} />
+            <Route
+              path="/review"
+              element={<ReviewForm consultation={activeConsultation ?? {}} />}
+            />
           </Routes>
         </Notification>
       </BrowserRouter>
