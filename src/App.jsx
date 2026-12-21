@@ -8,6 +8,7 @@ import Sign_Up from './Components/Sign_Up/Sign_Up'
 import InstantConsultation from './Components/InstantConsultationBooking/InstantConsultation'
 import Notification from './Components/Notification/Notification'
 import ReviewForm from './Components/ReviewForm/ReviewForm'
+import ProfileCard from './Components/ProfileCard/ProfileCard'
 
 function App() {
   const [notificationAppointment, setNotificationAppointment] = useState(null)
@@ -41,6 +42,7 @@ function App() {
             <Route path="/" element={<Landing_Page />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Sign_Up />} />
+            <Route path="/profile" element={<ProfileCard />} />
             <Route
               path="/instant-consultation"
               element={<InstantConsultation />}

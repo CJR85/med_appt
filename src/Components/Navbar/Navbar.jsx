@@ -16,6 +16,7 @@ function Navbar() {
   const [isMenuActive, setIsMenuActive] = useState(true)
   const [isAuthenticated, setIsAuthenticated] = useState(hasAuthSession)
   const [username, setUsername] = useState(getUsernameFromEmail)
+  const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false)
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -33,10 +34,17 @@ function Navbar() {
   }
 
   function handleLogout() {
+    setIsAccountMenuOpen(false)
     clearAuthSession()
     setIsAuthenticated(false)
     setUsername('')
     navigate('/')
+  }
+
+  function handleAccountMenuKeyDown(event) {
+    if (event.key === 'Escape') {
+      setIsAccountMenuOpen(false)
+    }
   }
 
   return (
@@ -79,17 +87,47 @@ function Navbar() {
             </span>
           </li>
           {isAuthenticated ? (
-            <li className="link nav__user">
-              {username && (
-                <span className="nav__username">Welcome, {username}</span>
-              )}
+            <li
+              className="link nav__user"
+              onKeyDown={handleAccountMenuKeyDown}
+            >
               <button
                 type="button"
-                className="btn1 nav__logout"
-                onClick={handleLogout}
+                className="nav__account-toggle"
+                aria-expanded={isAccountMenuOpen}
+                aria-haspopup="menu"
+                onClick={() => setIsAccountMenuOpen((isOpen) => !isOpen)}
               >
-                Logout
+                <span className="nav__account-avatar" aria-hidden="true">
+                  {(username[0] || 'U').toUpperCase()}
+                </span>
+                <span>Welcome, {username || 'User'}</span>
+                <span className="nav__account-chevron" aria-hidden="true">
+                  ▾
+                </span>
               </button>
+              {isAccountMenuOpen && (
+                <ul className="nav__account-menu" role="menu">
+                  <li role="none">
+                    <Link
+                      to="/profile"
+                      role="menuitem"
+                      onClick={() => setIsAccountMenuOpen(false)}
+                    >
+                      My profile
+                    </Link>
+                  </li>
+                  <li role="none">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={handleLogout}
+                    >
+                      Logout
+                    </button>
+                  </li>
+                </ul>
+              )}
             </li>
           ) : (
             <>

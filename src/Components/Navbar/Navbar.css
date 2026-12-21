@@ -104,15 +104,93 @@ nav {
 }
 
 .nav__user {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
-.nav__username {
+.nav__account-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.3rem 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
   color: #0d213f;
-  font-weight: 500;
+  cursor: pointer;
+  font: inherit;
   white-space: nowrap;
+}
+
+.nav__account-toggle:hover,
+.nav__account-toggle:focus-visible {
+  background: #f0f6ff;
+}
+
+.nav__account-toggle:focus-visible,
+.nav__account-menu a:focus-visible,
+.nav__account-menu button:focus-visible {
+  outline: 2px solid #3685fb;
+  outline-offset: 2px;
+}
+
+.nav__account-avatar {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: #eaf2ff;
+  color: #2879e8;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nav__account-chevron {
+  color: #718198;
+  font-size: 12px;
+}
+
+.nav__account-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 1001;
+  min-width: 170px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid #e6ebf2;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgb(22 46 82 / 14%);
+  list-style: none;
+}
+
+.nav__account-menu li {
+  padding: 0;
+}
+
+.nav__account-menu a,
+.nav__account-menu button {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #20344e;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+
+.nav__account-menu a:hover,
+.nav__account-menu button:hover {
+  background: #f0f6ff;
+  color: #2879e8;
 }
 
 /* Hover effect for individual links in the navigation */
@@ -152,6 +230,15 @@ nav {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     z-index: 999;
     animation: slideDown 0.5s ease-in-out; /* Animation effect */
+  }
+
+  .nav__user {
+    align-items: center;
+  }
+
+  .nav__account-menu {
+    right: 50%;
+    transform: translateX(50%);
   }
 }
 
