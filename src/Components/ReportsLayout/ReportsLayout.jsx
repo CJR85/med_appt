@@ -1,5 +1,16 @@
 import './ReportsLayout.css'
 
+const reports = [
+  {
+    id: 'sample-patient-report',
+    title: 'Sample patient report',
+    type: 'Demonstration',
+    date: 'Sample file',
+    status: 'Demo document',
+    file: '/patient_report.pdf',
+  },
+]
+
 function ReportsLayout() {
   return (
     <main className="reports-page">
@@ -46,34 +57,38 @@ function ReportsLayout() {
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td colSpan={5}>
-                  <div className="reports-empty-state" role="status">
-                    <div className="reports-empty-icon" aria-hidden="true">
-                      <svg viewBox="0 0 48 48" fill="none">
-                        <path
-                          d="M14 6.75h14l9 9v22.5H14a3 3 0 0 1-3-3v-25.5a3 3 0 0 1 3-3Z"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinejoin="round"
-                        />
-                        <path
-                          d="M28 7v9h9M18 25h15M18 31h12"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
+              {reports.map((report) => (
+                <tr key={report.id}>
+                  <th className="reports-row-title" scope="row">
+                    <span>{report.title}</span>
+                    <small>Sample document for preview</small>
+                  </th>
+                  <td>{report.type}</td>
+                  <td>{report.date}</td>
+                  <td>
+                    <span className="reports-status">{report.status}</span>
+                  </td>
+                  <td>
+                    <div className="reports-actions">
+                      <a
+                        className="reports-action reports-action-view"
+                        href={report.file}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        View PDF
+                      </a>
+                      <a
+                        className="reports-action reports-action-download"
+                        href={report.file}
+                        download="patient_report.pdf"
+                      >
+                        Download
+                      </a>
                     </div>
-                    <h2>No reports yet</h2>
-                    <p>
-                      Reports and visit documents will appear here when they
-                      are available.
-                    </p>
-                  </div>
-                </td>
-              </tr>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
