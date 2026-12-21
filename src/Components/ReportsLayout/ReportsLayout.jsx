@@ -59,16 +59,24 @@ function ReportsLayout() {
             <tbody>
               {reports.map((report) => (
                 <tr key={report.id}>
-                  <th className="reports-row-title" scope="row">
+                  <th
+                    className="reports-row-title"
+                    scope="row"
+                    data-label="Report"
+                  >
                     <span>{report.title}</span>
                     <small>Sample document for preview</small>
                   </th>
-                  <td>{report.type}</td>
-                  <td>{report.date}</td>
-                  <td>
+                  <td data-label="Type">
+                    <span>{report.type}</span>
+                  </td>
+                  <td data-label="Date">
+                    <span>{report.date}</span>
+                  </td>
+                  <td data-label="Status">
                     <span className="reports-status">{report.status}</span>
                   </td>
-                  <td>
+                  <td data-label="Action">
                     <div className="reports-actions">
                       <a
                         className="reports-action reports-action-view"
