@@ -1,6 +1,6 @@
 import './ReportsLayout.css'
 
-const reports = [
+const sampleReports = [
   {
     id: 'sample-patient-report',
     title: 'Sample patient report',
@@ -11,7 +11,7 @@ const reports = [
   },
 ]
 
-function ReportsLayout() {
+function ReportsLayout({ reports = sampleReports }) {
   return (
     <main className="reports-page">
       <section className="reports-panel" aria-labelledby="reports-title">
@@ -57,46 +57,60 @@ function ReportsLayout() {
               </tr>
             </thead>
             <tbody>
-              {reports.map((report) => (
-                <tr key={report.id}>
-                  <th
-                    className="reports-row-title"
-                    scope="row"
-                    data-label="Report"
-                  >
-                    <span>{report.title}</span>
-                    <small>Sample document for preview</small>
-                  </th>
-                  <td data-label="Type">
-                    <span>{report.type}</span>
-                  </td>
-                  <td data-label="Date">
-                    <span>{report.date}</span>
-                  </td>
-                  <td data-label="Status">
-                    <span className="reports-status">{report.status}</span>
-                  </td>
-                  <td data-label="Action">
-                    <div className="reports-actions">
-                      <a
-                        className="reports-action reports-action-view"
-                        href={report.file}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        View PDF
-                      </a>
-                      <a
-                        className="reports-action reports-action-download"
-                        href={report.file}
-                        download="patient_report.pdf"
-                      >
-                        Download
-                      </a>
+              {reports.length === 0 ? (
+                <tr>
+                  <td className="reports-empty-cell" colSpan={5}>
+                    <div className="reports-empty-state" role="status">
+                      <h2>No reports yet</h2>
+                      <p>
+                        Reports and visit documents will appear here when they
+                        are available.
+                      </p>
                     </div>
                   </td>
                 </tr>
-              ))}
+              ) : (
+                reports.map((report) => (
+                  <tr key={report.id}>
+                    <th
+                      className="reports-row-title"
+                      scope="row"
+                      data-label="Report"
+                    >
+                      <span>{report.title}</span>
+                      <small>Sample document for preview</small>
+                    </th>
+                    <td data-label="Type">
+                      <span>{report.type}</span>
+                    </td>
+                    <td data-label="Date">
+                      <span>{report.date}</span>
+                    </td>
+                    <td data-label="Status">
+                      <span className="reports-status">{report.status}</span>
+                    </td>
+                    <td data-label="Action">
+                      <div className="reports-actions">
+                        <a
+                          className="reports-action reports-action-view"
+                          href={report.file}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          View PDF
+                        </a>
+                        <a
+                          className="reports-action reports-action-download"
+                          href={report.file}
+                          download="patient_report.pdf"
+                        >
+                          Download
+                        </a>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>

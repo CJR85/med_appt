@@ -110,6 +110,24 @@
   vertical-align: middle;
 }
 
+.reports-table .reports-empty-cell {
+  padding: 48px 20px;
+  color: #718198;
+  text-align: center;
+}
+
+.reports-empty-state h2 {
+  margin: 0 0 8px;
+  color: #20344e;
+  font-size: 19px;
+}
+
+.reports-empty-state p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
 .reports-row-title {
   font-weight: 600;
 }
@@ -242,6 +260,12 @@
     gap: 8px;
     padding: 12px 0;
     border-bottom: 1px solid #edf0f5;
+  }
+
+  .reports-table .reports-empty-cell {
+    display: table-cell;
+    padding: 40px 18px;
+    border-bottom: 0;
   }
 
   .reports-table td::before,
