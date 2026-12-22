@@ -1,12 +1,15 @@
-/* eslint-env node */
 const mongoose = require("mongoose");
-const mongoURI = "mongodb://localhost:27017";
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
+
+const mongoURI = process.env.MONGODB_URI || "mongodb://localhost:27017";
+const mongoDbName = process.env.MONGODB_DB_NAME || "stayhealthybeta1";
 
 const connectToMongo = async (retryCount) => {
   const MAX_RETRIES = 3;
   const count = retryCount ?? 0;
   try {
-    await mongoose.connect(mongoURI, { dbName: "stayhealthybeta1" });
+    await mongoose.connect(mongoURI, { dbName: mongoDbName });
     console.info("Connected to Mongo Successfully");
 
     return;
