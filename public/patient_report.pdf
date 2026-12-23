@@ -1,85 +1,74 @@
 %PDF-1.4
-%âãÏÓ
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<<
+/F1 2 0 R /F2 3 0 R
+>>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
 endobj
 4 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+<<
+/Contents 8 0 R /MediaBox [ 0 0 612 792 ] /Parent 7 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 5 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+<<
+/PageMode /UseNone /Pages 7 0 R /Type /Catalog
+>>
 endobj
 6 0 obj
-<< /Length 1658 >>
+<<
+/Author (\(anonymous\)) /CreationDate (D:20261223203451+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261223203451+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (\(anonymous\)) /Trapped /False
+>>
+endobj
+7 0 obj
+<<
+/Count 1 /Kids [ 4 0 R ] /Type /Pages
+>>
+endobj
+8 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1846
+>>
 stream
-1 1 1 rg
-0 0 595 842 re f
-0.08 0.17 0.29 rg
-0 652 595 190 re f
-0.16 0.47 0.91 rg
-0 652 8 190 re f
-1 1 1 rg
-BT /F2 11 Tf 48 797 Td (STAYHEALTHY  /  PATIENT DOCUMENTS) Tj ET
-1 1 1 rg
-BT /F2 27 Tf 48 746 Td (Sample patient report) Tj ET
-0.83 0.88 0.95 rg
-BT /F1 10 Tf 48 718 Td (DEMONSTRATION DOCUMENT - NOT A REAL PATIENT RECORD) Tj ET
-0.91 0.95 1.0 rg
-48 558 499 66 re f
-0.39 0.47 0.57 rg
-BT /F2 9 Tf 66 597 Td (REPORT TYPE) Tj ET
-0.08 0.17 0.29 rg
-BT /F2 12 Tf 66 578 Td (Demonstration) Tj ET
-0.39 0.47 0.57 rg
-BT /F2 9 Tf 230 597 Td (PATIENT DATA) Tj ET
-0.08 0.17 0.29 rg
-BT /F2 12 Tf 230 578 Td (None included) Tj ET
-0.39 0.47 0.57 rg
-BT /F2 9 Tf 410 597 Td (DOCUMENT) Tj ET
-0.08 0.17 0.29 rg
-BT /F2 12 Tf 410 578 Td (Sample file) Tj ET
-0.08 0.17 0.29 rg
-BT /F2 16 Tf 48 511 Td (About this document) Tj ET
-0.39 0.47 0.57 rg
-BT /F1 11 Tf 48 480 Td (This sample PDF demonstrates the report viewing and download links in the) Tj ET
-0.39 0.47 0.57 rg
-BT /F1 11 Tf 48 462 Td (StayHealthy application. It contains no personal information or clinical) Tj ET
-0.39 0.47 0.57 rg
-BT /F1 11 Tf 48 444 Td (findings and is not a real patient record.) Tj ET
-0.97 0.98 0.99 rg
-48 337 499 72 re f
-0.16 0.47 0.91 rg
-48 337 4 72 re f
-0.08 0.17 0.29 rg
-BT /F2 11 Tf 68 382 Td (For demonstration only) Tj ET
-0.39 0.47 0.57 rg
-BT /F1 10 Tf 68 360 Td (Replace this file with an authorized patient report before production use.) Tj ET
-0.88 0.91 0.95 RG
-1 w
-48 82 m 547 82 l S
-0.39 0.47 0.57 rg
-BT /F1 9 Tf 48 61 Td (StayHealthy  |  Sample report) Tj ET
-0.39 0.47 0.57 rg
-BT /F1 8 Tf 48 43 Td (This placeholder is for interface demonstration only. It is not medical advice.) Tj ET
-endstream
+GauHMgN)"=&:O:SoHQr0[2P%-Gp>R`;DqpaUafBDg/>js/('%k$&JV1HSgls"pqUa0fE^p6f7e5ZqNa((WkS5#iNB(It&S+1iSdHF@?H/(.R`B^K75`W>g^$QEK2Y+5qX%32UHDT]hE<;?mnk=Jfs:J%S*[UuIFT,NPtXPHuTfEURMh^NFI&4rR,X_hU2/rW)\pOEZbhQSJlLA?(ZI@R8BiTb^)MeBs(t+B'q)C:QKr.>/>g:c,ga_-K<Ek%+RO1RPLK_R!-mlb-$5oe@Jbd`8/<k3/I7i<gV"1g!PhcE1/h7?ELHQ&5uQPe\L5f9&nm)E:rTT$Lf\1+ro3fEU"BC`!\K!F('r#'&RJ+U%<ji=Quj`&m)HN#S"j$fqmJVKo>6C$Fb(D2^TcV.YS3JB$O$->&ZSR#7Y1Z'^"866WV,Wu,su:pQghATGa-/Djd53<Q6ST!W5b>rtS[)_<."g8%e^.#(2"dlB+;<2j%/<c?Q5a.nJqRaIVsmmbP[WVB\S,dJU.K(#^YVe5/tC!MjP+h`?GI_f=,+2,0]*&>I"g#NPdgMDQ5YZXqsoj&FoF"sK%f'GoRM.0g1\maJ:_=U)0](b6qHd``l/-NQuqlgbuH1BVKcTiK)4qU'94NH$JVY354-`%5WB=:YVSsdW'$6+1=RXJU:hFo<!F[jGI`^TTKlPYHIm0t]4[;MA_M-sKLR!(SFkG-^P^-`TsVC-uIRB[Z!>kV=mST3"Ubrd3E'E7s?;X=J^D+ca&]5$g+O4a,5>K>s+5j;_q_F%'u.tY?V:Yjo1DJA$<3XVln''6-h;-bp#MC)DfAkA$6$[*F#c4gt<[81m88^+AQ`;=&He=a0`?'f]X00pMhZ<umOXk6.tV0#DY/`l!YB%[1nI2P8.?#[R(>"c=\./K$Y@C!RQYJ<rnF<+t?kFpdg[^5f%bBQ"8s!c#0EWnWQI,W%`bLl7ehM9ct0ZMT;f09>N1EJrY9+F)@CmU)b(Ugl&pN,r9d4s5Gr@HS@Zg.2hgP11%pfcSL&mimSd/#\-!pC]m"b,lQ8)[CE7YtZBU$#h.\X5<fS>AC[<ilp@g6asdfK8/;E.C<)MIW$^8S\D6;&,%IDA`LR0a"D#5,:6,Z^7NTh.Sbhi:21UBs``XTt"@WE;Iq)N$NZCn%tghjM@C:*XIs5-@aS2`2<FXrJ<UR"#DW1`@Oi3s6O>'L,,j\o8@3K^j=<>^@>+KKOb.AjN,(^,ZbKWNg^$_O"A9oh`h]a*1+o+>7)suaf1m7YtcB:KXr[:Y4n,'2=nP;/;#2`%la!RoDBC-0k=&gfS7@2goQN0L9B%"C8"8S"CmADmiX"G==0Wgr4[h,HDTjp?89r2A40M9p+moI#%^EJVd0o+>0ar>)nJqdCs.Ph7NpG:U7u!/bIprI'+RL*qSmPK!uIG9H;m;C.VUq@/@2(mQ)#!i[Uj`la-9[EL,C@@=*m@#Pg,d8#G[0$[%gQqbI2^f;Uqf-*eLi=l3b*Al=%u(5o?KfW_1DmpHVD53<_Vl0+^YUODjD!T,$PG/]';]gB;?9(5JDT&'$Ps2!dsHk%]/7l"2cB,T1AHKj5Is$%$548/utZ$\K_Ef!T*lJ;_4hB.<=J=NQ3GGIC>@^Ia"\GbL`l,p@)sJrjF>r"M?PD6&(l!Q!:WZQ/1W4QSrM]Ej*8Uqm,+J%9*=Q9sU.CCUZS*f?c>d4.e`'Xe<D=fe._!M7UIA!'R2kkiLcY<KL*ZI<k**dc6.HgXgo6L$uiF:cdu`rL>dHN>["KYqQEV12Q^^.M:X*f._sAh,`3<8d(b,"IoenRR8YkNMf`fZVj9]rN.Pc]Ok""c7C'M3R?2$W9>$\G?a&Ct6c~>endstream
 endobj
 xref
-0 7
+0 9
 0000000000 65535 f 
-0000000015 00000 n 
-0000000064 00000 n 
-0000000121 00000 n 
-0000000257 00000 n 
-0000000327 00000 n 
-0000000402 00000 n 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000514 00000 n 
+0000000582 00000 n 
+0000000862 00000 n 
+0000000921 00000 n 
 trailer
-<< /Size 7 /Root 1 0 R >>
+<<
+/ID 
+[<a9adc7fc24e59c575467f97aeff5a6c9><a9adc7fc24e59c575467f97aeff5a6c9>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 6 0 R
+/Root 5 0 R
+/Size 9
+>>
 startxref
-2111
+2858
 %%EOF
